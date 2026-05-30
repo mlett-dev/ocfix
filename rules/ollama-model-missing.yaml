@@ -1,0 +1,32 @@
+id: ollama-model-missing
+title: Ollama-Modell fehlt oder ist nicht verfügbar
+category: ollama-model
+priority: high
+
+triggers:
+  any:
+    - "model not found"
+    - "pull model"
+    - "404 model"
+    - "no such model"
+  context:
+    - "ollama"
+
+probes:
+  - versions
+  - processes
+  - local_search
+
+recommended_fix:
+  type: ollama-model-review
+  summary: Ollama-Erreichbarkeit und lokale Modellliste read-only prüfen; Pull oder Modellwechsel nur nach Freigabe planen.
+
+risk: medium
+
+tests:
+  positive:
+    - name: missing ollama model
+      text: "Ollama returned model not found, try pulling qwen3-embedding"
+  negative:
+    - name: non-ollama missing model
+      text: "Application config references a model not found in the UI"

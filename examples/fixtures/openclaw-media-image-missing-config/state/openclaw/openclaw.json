@@ -1,0 +1,16 @@
+{
+  "tools": {
+    "media": {
+      "audio": {
+        "enabled": true
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "imageModel": {
+        "primary": "ollama/qwen3.5:122b-a10b"
+      }
+    }
+  }
+}

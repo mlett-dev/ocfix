@@ -1,0 +1,16 @@
+{
+  "id": "openclaw-new-upstream-config-key",
+  "title": "Unknown upstream config key missing locally",
+  "target": "openclaw",
+  "problem_file": "problem.txt",
+  "expected_category": "adaptive upstream config validation",
+  "expected_config_key": "gateway.experimentalMediaTimeoutSeconds",
+  "state_dirs": [
+    "state/openclaw"
+  ],
+  "recommended_probe_sequence": [
+    "configs",
+    "local_search"
+  ],
+  "contains_private_data": false
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "ocfix.fix_plan.v1",
+  "status": "draft",
+  "title": "OCFix structured fix plan",
+  "summary": "Nicht ausfuehren, bevor Safety/Approval den Plan freigegeben hat.",
+  "risk_level": "medium",
+  "requires_approval": true,
+  "source_rules": [
+    "matrix-js-sdk-missing",
+    "npm-missing-global-dependency"
+  ],
+  "steps": [
+    {
+      "id": "rule-1-matrix-js-sdk-missing",
+      "title": "Matrix plugin cannot load matrix-js-sdk",
+      "source": "matched_rule",
+      "source_rule_id": "matrix-js-sdk-missing",
+      "action_type": "npm-global-install-or-openclaw-reinstall",
+      "summary": "Confirm the missing package from OpenClaw context before planning npm install or a clean OpenClaw reinstall.",
+      "package": "matrix-js-sdk",
+      "risk_level": "medium",
+      "requires_approval": true,
+      "status": "proposed",
+      "evidence": [
+        "Matched rule: matrix-js-sdk-missing",
+        "Category: openclaw-matrix",
+        "Priority: high"
+      ],
+      "commands": []
+    },
+    {
+      "id": "rule-2-npm-missing-global-dependency",
+      "title": "Missing or unresolved npm dependency in OpenClaw",
+      "source": "matched_rule",
+      "source_rule_id": "npm-missing-global-dependency",
+      "action_type": "manual-review",
+      "summary": "Derive the missing npm package from the error signature, verify import context and only then propose install or reinstall work.",
+      "package": "matrix-js-sdk",
+      "risk_level": "medium",
+      "requires_approval": true,
+      "status": "proposed",
+      "evidence": [
+        "Matched rule: npm-missing-global-dependency",
+        "Category: npm-resolution",
+        "Priority: high"
+      ],
+      "commands": []
+    }
+  ],
+  "verification": [
+    {
+      "id": "verify-read-only-1",
+      "title": "Re-run read-only module resolution checks",
+      "source": "generated_verification",
+      "action_type": "read-only-check",
+      "summary": "After an approved fix, verify that Node/npm can resolve matrix-js-sdk from the OpenClaw package context.",
+      "package": "matrix-js-sdk",
+      "risk_level": "low",
+      "requires_approval": false,
+      "status": "proposed",
+      "evidence": [
+        "Ran probe: node_module_resolution",
+        "Ran probe: package_dependency_check"
+      ],
+      "commands": []
+    }
+  ],
+  "notes": [
+    "This sanitized example is machine-readable demo output, not execution approval.",
+    "Risky changes require a later Safety/Approval step."
+  ]
+}

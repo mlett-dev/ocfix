@@ -1,0 +1,34 @@
+id: matrix-js-sdk-missing
+title: Matrix-Plugin kann matrix-js-sdk nicht laden
+category: openclaw-matrix
+priority: high
+
+triggers:
+  all:
+    - "matrix-js-sdk"
+    - "Cannot find package"
+  context:
+    - "openclaw"
+
+probes:
+  - npm_package
+  - package_dependency_check
+  - node_module_resolution
+  - local_search
+  - processes
+  - services
+
+recommended_fix:
+  type: npm-global-install-or-openclaw-reinstall
+  package: matrix-js-sdk
+  summary: Wenn der Import aus dem OpenClaw-Paketordner fehlschlägt und package.json keine saubere Dependency enthält, npm install -g matrix-js-sdk oder saubere OpenClaw-Neuinstallation prüfen.
+
+risk: medium
+
+tests:
+  positive:
+    - name: openclaw matrix missing package
+      text: "OpenClaw gateway failed: Cannot find package 'matrix-js-sdk' imported from dist/plugins/matrix/index.mjs"
+  negative:
+    - name: unrelated missing package outside openclaw
+      text: "A Node script failed: Cannot find package 'matrix-js-sdk'"

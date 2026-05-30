@@ -1,0 +1,15 @@
+{
+  "id": "openclaw-upstream-issue-only",
+  "title": "Upstream issue only without local confirmation",
+  "target": "openclaw",
+  "problem_file": "problem.txt",
+  "expected_category": "web-only upstream hint",
+  "state_dirs": [
+    "state/openclaw"
+  ],
+  "recommended_probe_sequence": [
+    "recent_sessions",
+    "local_search"
+  ],
+  "contains_private_data": false
+}

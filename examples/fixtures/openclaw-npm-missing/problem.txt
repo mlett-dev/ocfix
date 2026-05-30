@@ -1,0 +1,1 @@
+OpenClaw fails during startup. The Matrix plugin cannot be loaded and the gateway log reports: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'matrix-js-sdk' imported from /usr/lib/node_modules/openclaw/dist/plugins/matrix/index.mjs

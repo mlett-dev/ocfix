@@ -1,0 +1,32 @@
+id: disk-full
+title: Speicherplatz oder Inodes erschöpft
+category: disk-space
+priority: high
+
+triggers:
+  any:
+    - "ENOSPC"
+    - "No space left on device"
+    - "disk full"
+    - "no space left"
+  context:
+    - "write"
+
+probes:
+  - local_search
+  - services
+  - processes
+
+recommended_fix:
+  type: disk-space-review
+  summary: Betroffene Partition, Logwachstum und Schreibpfad read-only prüfen; Löschen oder Rotation nur nach expliziter Freigabe planen.
+
+risk: high
+
+tests:
+  positive:
+    - name: write no space
+      text: "Failed to write checkpoint: ENOSPC No space left on device"
+  negative:
+    - name: enough space
+      text: "Disk check completed: enough free space for write operations"

@@ -1,0 +1,1 @@
+OpenClaw Matrix image upload fails with media-understanding timeout: image description timed out after 59386ms and Native image dropped after sanitization prompt:images. Upstream docs mention tools.media.image.timeoutSeconds.

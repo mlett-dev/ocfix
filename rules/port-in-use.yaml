@@ -1,0 +1,31 @@
+id: port-in-use
+title: Port ist bereits belegt
+category: network-port
+priority: high
+
+triggers:
+  any:
+    - "EADDRINUSE"
+    - "address already in use"
+    - "port is already allocated"
+  context:
+    - "port"
+
+probes:
+  - processes
+  - services
+  - local_search
+
+recommended_fix:
+  type: port-conflict-review
+  summary: Belegenden Prozess und Service read-only identifizieren; Stoppen, Portwechsel oder Config-Aenderung nur nach Freigabe planen.
+
+risk: medium
+
+tests:
+  positive:
+    - name: node port conflict
+      text: "Node server failed: EADDRINUSE address already in use port 18789"
+  negative:
+    - name: unrelated address error
+      text: "DNS lookup failed for address api.example.invalid"

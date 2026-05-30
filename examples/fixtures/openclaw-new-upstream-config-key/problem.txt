@@ -1,0 +1,1 @@
+OpenClaw has a new gateway media timeout reported in upstream docs. The docs mention gateway.experimentalMediaTimeoutSeconds, but this fixture has no matching local config key and no diagnostic rule.

@@ -1,0 +1,32 @@
+id: node-esm-cjs-mismatch
+title: Node ESM/CJS Modulformat-Konflikt
+category: node-module-format
+priority: medium
+
+triggers:
+  any:
+    - "ERR_REQUIRE_ESM"
+    - "Cannot use import statement outside a module"
+    - "require() of ES Module"
+  context:
+    - "node"
+
+probes:
+  - versions
+  - npm_package
+  - local_search
+  - node_module_resolution
+
+recommended_fix:
+  type: manual-review
+  summary: Node-Version, package.json type-Feld und betroffene Imports/Requires read-only prüfen; erst danach Modulformat- oder Dependency-Änderungen planen.
+
+risk: medium
+
+tests:
+  positive:
+    - name: node require esm
+      text: "Node failed with ERR_REQUIRE_ESM: require() of ES Module not supported"
+  negative:
+    - name: browser import syntax
+      text: "Browser console reports Cannot use import statement outside a module"

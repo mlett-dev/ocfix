@@ -1,0 +1,31 @@
+id: nextcloud-maintenance-mode
+title: Nextcloud ist im Maintenance Mode
+category: nextcloud-maintenance
+priority: medium
+
+triggers:
+  any:
+    - "maintenance mode"
+    - "maintenance:mode"
+    - "Nextcloud is in maintenance mode"
+  context:
+    - "nextcloud"
+
+probes:
+  - configs
+  - services
+  - local_search
+
+recommended_fix:
+  type: nextcloud-maintenance-review
+  summary: Nextcloud-Status, config.php und Webserver/PHP-Logs read-only prüfen; Maintenance-Mode-Umschaltung nur nach Freigabe planen.
+
+risk: medium
+
+tests:
+  positive:
+    - name: nextcloud maintenance page
+      text: "Nextcloud is in maintenance mode after update"
+  negative:
+    - name: generic maintenance notice
+      text: "The website is in maintenance mode for scheduled work"

@@ -1,0 +1,16 @@
+{
+  "id": "openclaw-fixed-in-newer-version",
+  "title": "OpenClaw issue fixed in newer version",
+  "target": "openclaw",
+  "problem_file": "problem.txt",
+  "expected_category": "upstream version signal",
+  "expected_fixed_version": "2026.5.8",
+  "state_dirs": [
+    "state/openclaw"
+  ],
+  "recommended_probe_sequence": [
+    "versions",
+    "local_search"
+  ],
+  "contains_private_data": false
+}

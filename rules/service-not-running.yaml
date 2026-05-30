@@ -1,0 +1,32 @@
+id: service-not-running
+title: Systemd-Service läuft nicht
+category: service-state
+priority: high
+
+triggers:
+  any:
+    - "Active: inactive"
+    - "Active: failed"
+    - "Unit not found"
+    - "service not running"
+  context:
+    - "systemd"
+
+probes:
+  - services
+  - processes
+  - local_search
+
+recommended_fix:
+  type: service-manual-review
+  summary: Service-Status, Journal-Auszug und Prozessliste read-only prüfen; Restart oder Unit-Änderungen nur nach Freigabe planen.
+
+risk: medium
+
+tests:
+  positive:
+    - name: failed systemd service
+      text: "systemd status shows Active: failed for openclaw-gateway.service"
+  negative:
+    - name: healthy service
+      text: "systemd status shows Active: active (running) for openclaw-gateway.service"

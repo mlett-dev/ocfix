@@ -1,0 +1,15 @@
+{
+  "profile": "fixture",
+  "gateway": {
+    "enabled": true,
+    "service": "openclaw-gateway-fixture.service",
+    "logLevel": "debug"
+  },
+  "plugins": {
+    "matrix": {
+      "enabled": true,
+      "module": "@openclaw/plugin-matrix",
+      "homeserver": "https://matrix.example.invalid"
+    }
+  }
+}

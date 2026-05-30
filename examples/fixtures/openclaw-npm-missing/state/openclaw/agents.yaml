@@ -1,0 +1,7 @@
+agents:
+  - id: matrix-gateway
+    name: Matrix Gateway
+    enabled: true
+    plugin: matrix
+    entrypoint: dist/plugins/matrix/index.mjs
+    expectedPackage: matrix-js-sdk

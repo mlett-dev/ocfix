@@ -1,0 +1,3 @@
+{"ts":"2026-05-06T17:40:03.247Z","level":"info","agent":"matrix-gateway","event":"plugin_load_start","plugin":"matrix","entrypoint":"dist/plugins/matrix/index.mjs"}
+{"ts":"2026-05-06T17:40:03.318Z","level":"error","agent":"matrix-gateway","event":"plugin_load_failed","error":"Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'matrix-js-sdk' imported from /usr/lib/node_modules/openclaw/dist/plugins/matrix/index.mjs","package":"matrix-js-sdk"}
+{"ts":"2026-05-06T17:40:03.320Z","level":"error","agent":"matrix-gateway","event":"startup_aborted","reason":"missing npm dependency matrix-js-sdk"}

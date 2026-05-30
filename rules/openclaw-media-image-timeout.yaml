@@ -1,0 +1,32 @@
+id: openclaw-media-image-timeout
+title: OpenClaw Media-Image-Konfiguration fehlt oder timeoutet
+category: openclaw-media
+priority: high
+
+triggers:
+  all:
+    - "media-understanding"
+    - "image description timed out"
+  context:
+    - "openclaw"
+
+probes:
+  - openclaw_media_image_config
+  - configs
+  - services
+  - processes
+  - local_search
+
+recommended_fix:
+  type: openclaw-media-image-config-review
+  summary: tools.media.image und agents.defaults.imageModel in der aktiven OpenClaw-Config prüfen; fehlende Image-Config mit geeignetem Vision-Modell und höherem Timeout nur nach Freigabe setzen.
+
+risk: medium
+
+tests:
+  positive:
+    - name: media image timeout with sanitization drop
+      text: "OpenClaw media-understanding image failed: image description timed out after 59386ms; Native image: dropped 1 image(s) after sanitization (prompt:images)"
+  negative:
+    - name: unrelated image timeout outside openclaw media pipeline
+      text: "Browser upload failed because the CDN image request timed out"

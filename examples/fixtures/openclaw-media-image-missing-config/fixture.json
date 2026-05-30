@@ -1,0 +1,18 @@
+{
+  "id": "openclaw-media-image-missing-config",
+  "title": "OpenClaw media image config missing",
+  "target": "openclaw",
+  "problem_file": "problem.txt",
+  "expected_category": "openclaw/media image config",
+  "expected_config_key": "tools.media.image.timeoutSeconds",
+  "state_dirs": [
+    "state/openclaw"
+  ],
+  "recommended_probe_sequence": [
+    "recent_sessions",
+    "openclaw_media_image_config",
+    "configs",
+    "local_search"
+  ],
+  "contains_private_data": false
+}

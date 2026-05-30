@@ -1,0 +1,31 @@
+id: permission-denied
+title: Berechtigungsproblem verhindert Zugriff
+category: filesystem-permission
+priority: high
+
+triggers:
+  any:
+    - "EACCES"
+    - "Permission denied"
+    - "permission denied"
+  context:
+    - "openclaw"
+
+probes:
+  - configs
+  - local_search
+  - processes
+
+recommended_fix:
+  type: permission-manual-review
+  summary: Betroffene Pfade, Owner und Prozesskontext read-only prüfen; chmod/chown oder Dateiänderungen nur nach Freigabe planen.
+
+risk: high
+
+tests:
+  positive:
+    - name: openclaw permission denied
+      text: "OpenClaw failed to read config: EACCES Permission denied"
+  negative:
+    - name: unrelated permission denied
+      text: "A desktop application reported Permission denied while opening a photo"

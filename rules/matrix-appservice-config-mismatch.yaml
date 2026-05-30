@@ -1,0 +1,32 @@
+id: matrix-appservice-config-mismatch
+title: Matrix Appservice-Konfiguration passt nicht zum Homeserver
+category: matrix-appservice
+priority: high
+
+triggers:
+  any:
+    - "appservice"
+    - "application service"
+    - "registration.yaml"
+    - "exclusive namespace"
+  context:
+    - "matrix"
+
+probes:
+  - configs
+  - services
+  - local_search
+
+recommended_fix:
+  type: matrix-appservice-review
+  summary: Homeserver- und Appservice-Konfiguration read-only vergleichen; Token-, Namespace- oder Registration-Aenderungen nur nach Freigabe planen.
+
+risk: medium
+
+tests:
+  positive:
+    - name: matrix appservice registration mismatch
+      text: "Matrix homeserver rejected appservice registration.yaml because exclusive namespace does not match"
+  negative:
+    - name: unrelated matrix message
+      text: "Matrix room message failed to send because the user is offline"

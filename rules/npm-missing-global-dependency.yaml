@@ -1,0 +1,33 @@
+id: npm-missing-global-dependency
+title: Fehlende oder nicht auflösbare npm-Abhängigkeit in OpenClaw
+category: npm-resolution
+priority: high
+
+triggers:
+  any:
+    - "Cannot find package"
+    - "Cannot find module"
+    - "ERR_MODULE_NOT_FOUND"
+  context:
+    - "openclaw"
+
+probes:
+  - npm_package
+  - package_dependency_check
+  - node_module_resolution
+  - local_search
+  - processes
+
+recommended_fix:
+  type: manual-review
+  summary: Fehlendes npm-Paket aus Fehlersignatur ableiten, Import aus OpenClaw-Kontext prüfen und erst danach Installation oder OpenClaw-Reinstall vorschlagen.
+
+risk: medium
+
+tests:
+  positive:
+    - name: openclaw module not found
+      text: "OpenClaw startup failed with ERR_MODULE_NOT_FOUND: Cannot find package 'matrix-js-sdk'"
+  negative:
+    - name: non-openclaw module error
+      text: "Vite build failed with ERR_MODULE_NOT_FOUND: Cannot find package 'react'"

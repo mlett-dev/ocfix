@@ -1,0 +1,1 @@
+OpenClaw 2026.5.7 shows a gateway timeout that upstream changelog says was fixed in 2026.5.8. OCFix should surface a version-signal hypothesis, not invent a local config edit.

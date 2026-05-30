@@ -1,0 +1,23 @@
+{
+  "id": "openclaw-npm-missing",
+  "title": "OpenClaw missing npm dependency",
+  "target": "openclaw",
+  "problem_file": "problem.txt",
+  "expected_category": "npm/module resolution",
+  "expected_package": "matrix-js-sdk",
+  "state_dirs": [
+    "state/openclaw"
+  ],
+  "npm_root": "npm-global/lib/node_modules",
+  "openclaw_package_dir": "npm-global/lib/node_modules/openclaw",
+  "recommended_probe_sequence": [
+    "recent_sessions",
+    "configs",
+    "local_search",
+    "npm_package",
+    "node_module_resolution",
+    "package_dependency_check",
+    "rules"
+  ],
+  "contains_private_data": false
+}
