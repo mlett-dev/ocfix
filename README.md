@@ -8,6 +8,18 @@ The current implementation focuses on OpenClaw incidents. It collects read-only 
 
 Self-hosted systems fail in ways that are hard to debug quickly: stale packages, missing npm modules, changed upstream behavior, config drift, process mismatches and noisy logs. OCFix is designed to turn those scattered signals into a structured diagnosis and a conservative fix plan without blindly mutating the host.
 
+## Status & capabilities at a glance
+
+| Capability | Current state |
+|---|---|
+| Read-only evidence probes | **35** registered |
+| YAML diagnostic rules | **10+** validated failure-pattern rules |
+| Retrieval | Local RAG over FAISS with hybrid search |
+| Determinism boundary | Deterministic rule matching kept separate from non-deterministic LLM reasoning |
+| Output | Traceable Markdown report + JSON sidecars + structured fix plan |
+| Safety | Risk classification, approval gates, dry-run by default, audit logging |
+| Stack | Python, Typer, LangGraph, LangChain, Ollama, SQLite, FAISS, Rich |
+
 ## Current capabilities
 
 - **Read-only local probes:** Inspect versions, services, sessions, configs, npm metadata, process state and module resolution.
